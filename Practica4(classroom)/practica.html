@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones en JavaScript</title>
+</head>
+<body>
+
+    <!-- Verificación de número par o impar -->
+    <label for="numero">Numero</label>
+    <input type="number" id="numero">
+    <button onclick="verificarParImpar()">Verficar si es par o impar</button>
+    <div id="resultado"></div>
+
+    <!-- Cálculo del factorial -->
+    <label for="numeroFactorial">Numero</label>
+    <input type="number" id="numeroFactorial">
+    <button onclick="calcularFactorial()">Calcular factorial</button>
+    <div id="resultadoFactorial"></div>
+
+    <!-- Cálculo del cuadrado usando distintos tipos de funciones -->
+    <label for="numeroCuadrado">Numero</label>
+    <input type="number" id="numeroCuadrado">
+    <button onclick="calcularCuadrado()">Calcular cuadrado</button>
+    <div id="resultadoCuadrado"></div>
+    <div id="resultadoCuadradoTradicional"></div>
+    <div id="resultadoCuadradoAnonima"></div>
+
+    <!-- Suma de dos números -->
+    <label for="numero1">Numero 1:</label>
+    <input type="text" id="numero1">
+    <label for="numero2">Numero 2:</label>
+    <input type="text" id="numero2">
+    <button onclick="sumar()">Sumar</button>
+    <div id="resultadoSuma"></div>
+
+    <script>
+
+        // ===== EJEMPLO DE TIPOS DE FUNCIONES PARA SUMAR =====
+
+        // Función flecha
+        const miFlecha = (a,b) => a + b;
+
+        // Función anónima que utiliza la función flecha
+        const miFuncion = function(a,b){
+            return miFlecha(a,b);
+        }
+
+        // Función tradicional que reutiliza las anteriores
+        function miTradicional(a,b){
+            return miFuncion(a,b);
+        }
+
+        // Obtiene valores del usuario y muestra la suma
+        function sumar(){
+            const numero1 = parseFloat(document.getElementById("numero1").value);
+            const numero2 = parseFloat(document.getElementById("numero2").value);
+
+            document.getElementById("resultadoSuma").innerText =
+            `La suma de ${numero1} y ${numero2} es ${miTradicional(numero1, numero2)}`;
+        }
+
+
+        // ===== CÁLCULO DEL CUADRADO CON DIFERENTES FUNCIONES =====
+
+        // Función flecha
+        const cuadrado = numero => numero * numero;
+
+        // Función tradicional
+        function cuadradoTradicional(numero) {
+            return numero * numero;
+        }
+        
+        // Función anónima
+        const cuadradoAnonimo = function(numero) {
+            return numero * numero;
+        }
+        
+        // Muestra resultados usando los tres tipos de funciones
+        function calcularCuadrado(){
+            const numero = document.getElementById("numeroCuadrado").value;
+
+            document.getElementById("resultadoCuadrado").innerText =
+            `El cuadrado de ${numero} es ${cuadrado(numero)}`;
+
+            document.getElementById("resultadoCuadradoTradicional").innerText =
+            `El cuadrado de ${numero} es ${cuadradoTradicional(numero)}`;
+
+            document.getElementById("resultadoCuadradoAnonima").innerText =
+            `El cuadrado de ${numero} es ${cuadradoAnonimo(numero)}`;
+        }
+
+
+        // ===== FUNCIÓN PARA CALCULAR FACTORIAL =====
+
+        const factorial = function(numero){
+            if (numero === 0){
+                return 1; 
+            } else {
+                let f = 1;
+                for (let i = 1; i <= numero; i++) {
+                    f *= i;
+                }
+                return f;
+            }
+        }
+
+        // Obtiene el número y muestra su factorial
+        function calcularFactorial(){
+            const numero = document.getElementById("numeroFactorial").value;
+            document.getElementById("resultadoFactorial").innerText =
+            `El factorial de ${numero} es ${factorial(numero)}`;
+        }
+
+
+        // ===== VERIFICAR SI UN NÚMERO ES PAR O IMPAR =====
+
+        // Determina si el número es par o impar
+        function esPar(numero) {
+            if (numero % 2 === 0) {
+                return "es par";
+            } else {
+                return "es impar";
+            }
+        }
+
+        // Muestra el resultado en pantalla
+        function verificarParImpar(){
+            const numero = document.getElementById("numero").value;
+            const resultado = esPar(numero);
+
+            document.getElementById("resultado").innerText =
+            `El número ${numero} ${resultado}`;
+        }
+
+    </script>
+</body>
+</html>

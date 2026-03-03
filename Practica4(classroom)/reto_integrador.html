@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora con Botones</title>
+</head>
+<body>
+
+    <h1>Calculadora Básica</h1>
+
+    <!-- Inputs para que el usuario ingrese los números -->
+    <label>Primer número:</label>
+    <input type="number" id="num1"><br><br>
+
+    <label>Segundo número:</label>
+    <input type="number" id="num2"><br><br>
+
+    <!-- Botón para ejecutar la calculadora -->
+    <button onclick="iniciarCalculadora()">Calcular</button>
+
+    <hr>
+
+    <!-- Aquí se mostrarán todos los resultados -->
+    <div id="resultado"></div>
+
+    <script>
+
+        // ======================================
+        // FUNCIÓN TRADICIONAL
+        // Determina si el número es positivo,
+        // negativo o cero
+        // ======================================
+        function verificarNumero(numero) {
+
+            if (numero > 0) {
+                return "El número " + numero + " es POSITIVO.<br>";
+            }
+            else if (numero < 0) {
+                return "El número " + numero + " es NEGATIVO.<br>";
+            }
+            else {
+                return "El número es CERO.<br>";
+            }
+
+        }
+
+
+        // ======================================
+        // FUNCIÓN ANÓNIMA
+        // Calcula suma y resta
+        // ======================================
+        const operacionesBasicas = function(num1, num2) {
+
+            let suma = num1 + num2;
+            let resta = num1 - num2;
+
+            return "Suma: " + suma + "<br>" +
+                   "Resta: " + resta + "<br>";
+
+        };
+
+
+        // ======================================
+        // ARROW FUNCTION
+        // Calcula multiplicación
+        // ======================================
+        const multiplicar = (num1, num2) => {
+
+            let resultado = num1 * num2;
+            return "Multiplicación: " + resultado + "<br>";
+
+        };
+
+
+        // ======================================
+        // FUNCIÓN PRINCIPAL (TRADICIONAL)
+        // Obtiene los números del usuario,
+        // llama a las funciones y muestra
+        // los resultados con innerHTML
+        // ======================================
+        function iniciarCalculadora() {
+
+            // Obtener valores de los inputs
+            let numero1 = parseFloat(document.getElementById("num1").value);
+            let numero2 = parseFloat(document.getElementById("num2").value);
+
+            // Validar que el usuario haya ingresado números
+            if (isNaN(numero1) || isNaN(numero2)) {
+                document.getElementById("resultado").innerHTML =
+                    "Por favor, ingresa ambos números correctamente.";
+                return;
+            }
+
+            // Variable acumuladora de resultados
+            let salida = "";
+
+            salida += "<h3>Verificación de números:</h3>";
+            salida += verificarNumero(numero1);
+            salida += verificarNumero(numero2);
+
+            salida += "<h3>Operaciones:</h3>";
+            salida += operacionesBasicas(numero1, numero2);
+            salida += multiplicar(numero1, numero2);
+
+            // Mostrar todo en pantalla
+            document.getElementById("resultado").innerHTML = salida;
+
+        }
+
+    </script>
+
+</body>
+</html>
